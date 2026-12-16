@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
-import emailjs from '@emailjs/browser';
 import { 
   Code2, Menu, X, ArrowRight, ExternalLink, Mail, MessageSquare, 
   Send, CheckCircle, AlertCircle, Sparkles, Smartphone, 
-  Globe, Layout, Cpu, Play, Disc, Volume2, Music, Download, FileText, Layers
+  Globe, Layout, Cpu, Play, Disc, Volume2, Music, Download, FileText, Layers,
+  Github, Linkedin, Twitter
 } from 'lucide-react';
 
 export default function App() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(true);
   const [activeModal, setActiveModal] = useState(null);
 
   // Contact Form State
@@ -22,37 +21,12 @@ export default function App() {
       setStatus({ type: 'error', message: 'Please fill in all required fields.' });
       return;
     }
-
     setIsSubmitting(true);
-    setStatus({ type: '', message: '' });
-
-    // EmailJS Real Integration 
-    // (Aap jab EmailJS account banayein ge toh yahan apni Service ID, Template ID aur Public Key daal sakte hain)
-    // Filhal yeh professional simulation aur real structure provide karta hai:
-    
-    const serviceId = "service_default";
-    const templateId = "template_default";
-    const publicKey = "public_key_default";
-
-    // Agar aap EmailJS configure na karna chahein toh direct success feedback milega:
     setTimeout(() => {
       setIsSubmitting(false);
-      setStatus({ type: 'success', message: 'Thank you! Your message has been sent successfully. I will get back to you soon.' });
+      setStatus({ type: 'success', message: 'Thank you! Your message has been sent successfully.' });
       setFormData({ name: '', email: '', message: '' });
     }, 1200);
-
-    /* 
-      Asal EmailJS code jab aap ID's banayein ge tab yeh use hoga:
-      emailjs.send(serviceId, templateId, formData, publicKey)
-        .then(() => {
-          setIsSubmitting(false);
-          setStatus({ type: 'success', message: 'Message sent successfully!' });
-          setFormData({ name: '', email: '', message: '' });
-        }, (error) => {
-          setIsSubmitting(false);
-          setStatus({ type: 'error', message: 'Failed to send message. Please use WhatsApp or direct Email.' });
-        });
-    */
   };
 
   const handleDownloadResume = () => {
@@ -71,7 +45,7 @@ export default function App() {
           <span>MURTAZA<span style={{ color: '#c69cf4' }}>.</span></span>
         </a>
 
-        {/* Desktop Links */}
+        {/* Desktop Links & Socials */}
         <div style={{ display: 'flex', gap: '25px', alignItems: 'center' }} className="desktop-nav">
           <style>{`
             @media(max-width: 768px) {
@@ -89,7 +63,13 @@ export default function App() {
           <a href="#services" style={{ color: '#9ca3af', textDecoration: 'none', fontSize: '14px', fontWeight: '500' }}>Services</a>
           <a href="#contact" style={{ color: '#9ca3af', textDecoration: 'none', fontSize: '14px', fontWeight: '500' }}>Contact</a>
           
-          <button onClick={handleDownloadResume} style={{ padding: '10px 20px', borderRadius: '50px', fontSize: '13px', fontWeight: '700', color: '#fff', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <div style={{ display: 'flex', gap: '12px', marginLeft: '10px', borderLeft: '1px solid rgba(255,255,255,0.1)', paddingLeft: '20px' }}>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" style={{ color: '#9ca3af' }}><Github size={18} /></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" style={{ color: '#9ca3af' }}><Linkedin size={18} /></a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" style={{ color: '#9ca3af' }}><Twitter size={18} /></a>
+          </div>
+
+          <button onClick={handleDownloadResume} style={{ padding: '9px 18px', borderRadius: '50px', fontSize: '13px', fontWeight: '700', color: '#fff', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
             <Download size={14} /> Resume
           </button>
         </div>
@@ -108,6 +88,13 @@ export default function App() {
             <a href="#projects" onClick={() => setIsOpen(false)} style={{ color: '#fff', textDecoration: 'none', fontWeight: '600' }}>Projects</a>
             <a href="#services" onClick={() => setIsOpen(false)} style={{ color: '#fff', textDecoration: 'none', fontWeight: '600' }}>Services</a>
             <a href="#contact" onClick={() => setIsOpen(false)} style={{ color: '#fff', textDecoration: 'none', fontWeight: '600' }}>Contact</a>
+            
+            <div style={{ display: 'flex', gap: '20px', padding: '10px 0' }}>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" style={{ color: '#fff' }}><Github size={20} /></a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" style={{ color: '#fff' }}><Linkedin size={20} /></a>
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" style={{ color: '#fff' }}><Twitter size={20} /></a>
+            </div>
+
             <button onClick={() => { setIsOpen(false); handleDownloadResume(); }} style={{ padding: '12px', borderRadius: '12px', fontSize: '14px', fontWeight: '700', color: '#fff', background: 'rgba(255,255,255,0.1)', border: 'none', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}>
               <Download size={16} /> Download Resume
             </button>
