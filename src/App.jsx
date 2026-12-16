@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { 
   Code2, Menu, X, ArrowRight, ExternalLink, Mail, MessageSquare, 
   Send, CheckCircle, AlertCircle, Sparkles, Smartphone, 
-  Globe, Layout, Cpu, Play, Disc, Volume2, Music, Download, FileText, Layers,
-  Github, Linkedin, Twitter
+  Globe, Layout, Cpu, Play, Disc, Volume2, Music, Download, FileText, Layers
 } from 'lucide-react';
 
 export default function App() {
@@ -45,7 +44,7 @@ export default function App() {
           <span>MURTAZA<span style={{ color: '#c69cf4' }}>.</span></span>
         </a>
 
-        {/* Desktop Links & Socials */}
+        {/* Desktop Links */}
         <div style={{ display: 'flex', gap: '25px', alignItems: 'center' }} className="desktop-nav">
           <style>{`
             @media(max-width: 768px) {
@@ -62,12 +61,6 @@ export default function App() {
           <a href="#projects" style={{ color: '#9ca3af', textDecoration: 'none', fontSize: '14px', fontWeight: '500' }}>Projects</a>
           <a href="#services" style={{ color: '#9ca3af', textDecoration: 'none', fontSize: '14px', fontWeight: '500' }}>Services</a>
           <a href="#contact" style={{ color: '#9ca3af', textDecoration: 'none', fontSize: '14px', fontWeight: '500' }}>Contact</a>
-          
-          <div style={{ display: 'flex', gap: '12px', marginLeft: '10px', borderLeft: '1px solid rgba(255,255,255,0.1)', paddingLeft: '20px' }}>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" style={{ color: '#9ca3af' }}><Github size={18} /></a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" style={{ color: '#9ca3af' }}><Linkedin size={18} /></a>
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" style={{ color: '#9ca3af' }}><Twitter size={18} /></a>
-          </div>
 
           <button onClick={handleDownloadResume} style={{ padding: '9px 18px', borderRadius: '50px', fontSize: '13px', fontWeight: '700', color: '#fff', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
             <Download size={14} /> Resume
@@ -89,12 +82,6 @@ export default function App() {
             <a href="#services" onClick={() => setIsOpen(false)} style={{ color: '#fff', textDecoration: 'none', fontWeight: '600' }}>Services</a>
             <a href="#contact" onClick={() => setIsOpen(false)} style={{ color: '#fff', textDecoration: 'none', fontWeight: '600' }}>Contact</a>
             
-            <div style={{ display: 'flex', gap: '20px', padding: '10px 0' }}>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" style={{ color: '#fff' }}><Github size={20} /></a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" style={{ color: '#fff' }}><Linkedin size={20} /></a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" style={{ color: '#fff' }}><Twitter size={20} /></a>
-            </div>
-
             <button onClick={() => { setIsOpen(false); handleDownloadResume(); }} style={{ padding: '12px', borderRadius: '12px', fontSize: '14px', fontWeight: '700', color: '#fff', background: 'rgba(255,255,255,0.1)', border: 'none', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}>
               <Download size={16} /> Download Resume
             </button>
